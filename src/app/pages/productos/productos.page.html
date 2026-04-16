@@ -1,0 +1,60 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>SHOP FET</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="productos-page">
+  <div class="top-actions">
+    <ion-button fill="clear" size="small" (click)="goToHistory()">
+      Historial ({{ historyCount }})
+    </ion-button>
+  </div>
+
+  <div class="status-row" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <span>Cargando productos...</span>
+  </div>
+
+  <div class="status-row error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+  <div class="products-grid" *ngIf="!loading && products.length">
+    <article class="product-card" *ngFor="let product of products">
+      <div class="image-wrapper">
+        <img [src]="product.image" [alt]="product.title" />
+      </div>
+      <div class="card-body">
+        <div class="top-row">
+          <span class="category">{{ product.category }}</span>
+          <span class="price">{{ product.price | currency:'USD':'symbol':'1.2-2' }}</span>
+        </div>
+        <h2>{{ product.title }}</h2>
+        <p class="description">{{ product.description }}</p>
+        <div class="rating">⭐ {{ product.rating.rate }} · {{ product.rating.count }} reseñas</div>
+        <div class="card-actions">
+          <ion-button expand="block" size="small" color="tertiary" fill="outline" (click)="goToDetail(product)">
+            Ver detalle
+          </ion-button>
+          <ion-button expand="block" size="small" (click)="addToCart(product)">
+            Agregar al carrito
+          </ion-button>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="floating-cart" *ngIf="cartCount > 0">
+    <div class="floating-cart-header">
+      <div class="cart-icon-title">
+        <ion-icon name="cart-outline"></ion-icon>
+        <span><strong>{{ cartCount }}</strong> producto(s)</span>
+      </div>
+      <div>Total:</div>
+    </div>
+    <div class="floating-cart-value">{{ cartTotal | currency:'USD':'symbol':'1.2-2' }}</div>
+    <ion-button expand="block" size="small" color="primary" (click)="goToCart()">
+      <ion-icon slot="start" name="bag-handle-outline"></ion-icon>
+      Ver carrito
+    </ion-button>
+  </div>
+</ion-content>

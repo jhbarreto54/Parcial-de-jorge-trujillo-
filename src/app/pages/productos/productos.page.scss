@@ -1,0 +1,160 @@
+.productos-page {
+  padding: 16px;
+  background: linear-gradient(180deg, #f7f9ff 0%, #e9eef9 100%);
+  min-height: 100vh;
+}
+
+ion-toolbar {
+  justify-content: center;
+}
+
+ion-title {
+  width: 100%;
+  text-align: center;
+}
+
+.top-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.status-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  font-weight: 600;
+  color: #1e3a80;
+}
+
+.status-row.error {
+  color: #b00020;
+}
+
+.products-grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.product-card {
+  background: #ffffff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(18, 63, 120, 0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+.image-wrapper {
+  min-height: 210px;
+  display: grid;
+  place-items: center;
+  background: #f4f7ff;
+  padding: 18px;
+}
+
+.image-wrapper img {
+  max-height: 180px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.card-body {
+  padding: 18px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.top-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.category {
+  color: #5f6c88;
+  font-size: 0.88rem;
+  text-transform: capitalize;
+}
+
+.price {
+  color: #0d3a78;
+  font-weight: 700;
+}
+
+.product-card h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  color: #10214f;
+}
+
+.description {
+  margin: 0;
+  color: #5a6c8b;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  max-height: 5.5em;
+  overflow: hidden;
+}
+
+.card-actions {
+  display: grid;
+  gap: 10px;
+}
+
+.rating {
+  margin-top: auto;
+  color: #3d5b9a;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.floating-cart {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  width: min(340px, calc(100% - 32px));
+  background: #1e325f;
+  color: #ffffff;
+  border-radius: 22px;
+  padding: 18px;
+  box-shadow: 0 24px 60px rgba(15, 34, 75, 0.28);
+  z-index: 100;
+}
+
+.floating-cart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+.cart-icon-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cart-icon-title ion-icon {
+  font-size: 1.1rem;
+}
+
+.floating-cart-value {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.floating-cart ion-button {
+  --background: #ffb800;
+  --color: #10214f;
+  border-radius: 999px;
+}

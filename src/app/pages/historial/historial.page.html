@@ -1,0 +1,27 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Historial de compras</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="history-page">
+  <section *ngIf="history.length; else emptyHistory">
+    <div class="history-list">
+      <article class="history-entry" *ngFor="let item of history; let i = index">
+        <span class="index">{{ i + 1 }}</span>
+        <div>
+          <h2>{{ item.title }}</h2>
+          <p class="meta">{{ item.category }} · {{ item.price | currency:'USD':'symbol':'1.2-2' }}</p>
+          <p class="submeta" *ngIf="item.purchasedAt">Comprado el {{ item.purchasedAt }}</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <ng-template #emptyHistory>
+    <div class="empty-state">
+      <h2>Sin historial</h2>
+      <p>Selecciona productos en la tienda para verlos aquí.</p>
+    </div>
+  </ng-template>
+</ion-content>

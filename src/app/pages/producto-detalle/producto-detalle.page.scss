@@ -1,0 +1,74 @@
+.detail-page {
+  padding: 16px;
+  background: #f3f7ff;
+  min-height: 100vh;
+}
+
+.loading-block,
+.error-block {
+  display: grid;
+  place-items: center;
+  min-height: 60vh;
+  gap: 12px;
+  color: #334069;
+}
+
+ion-card {
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 22px 48px rgba(15, 34, 75, 0.12);
+}
+
+ion-img {
+  min-height: 320px;
+  object-fit: contain;
+  background: #ffffff;
+}
+
+ion-card-header {
+  padding: 20px 18px 12px;
+}
+
+ion-card-title {
+  margin-bottom: 8px;
+  font-size: 1.25rem;
+  color: #0f2355;
+}
+
+.category {
+  color: #5f6c88;
+  text-transform: capitalize;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.price {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #0d3a78;
+}
+
+.rating {
+  color: #3d5b9a;
+  font-weight: 600;
+}
+
+.description {
+  margin-bottom: 18px;
+  color: #4c5f82;
+  line-height: 1.6;
+}
+
+ion-list {
+  margin-bottom: 18px;
+}
+
+ion-button {
+  border-radius: 999px;
+}

@@ -1,0 +1,40 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Carrito</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="cart-page">
+  <section *ngIf="cart.length; else emptyState">
+    <div class="cart-item" *ngFor="let product of cart; let i = index">
+      <div>
+        <h2>{{ product.title }}</h2>
+        <p class="category">{{ product.category }}</p>
+      </div>
+      <div class="cart-actions">
+        <span class="item-price">{{ product.price | currency:'USD':'symbol':'1.2-2' }}</span>
+        <ion-button fill="clear" color="danger" size="small" (click)="removeItem(i)">Eliminar</ion-button>
+      </div>
+    </div>
+
+    <div class="cart-footer">
+      <span>Total</span>
+      <strong>{{ total | currency:'USD':'symbol':'1.2-2' }}</strong>
+    </div>
+
+    <ion-button expand="block" color="success" (click)="confirmPurchase()" [disabled]="!cart.length">Confirmar
+      compra</ion-button>
+    <ion-button expand="block" color="danger" fill="outline" (click)="clearCart()" [disabled]="!cart.length">Vaciar
+      carrito</ion-button>
+
+    <ion-toast [isOpen]="showToast" [message]="toastMessage" duration="2500" color="success"
+      (didDismiss)="showToast = false"></ion-toast>
+  </section>
+
+  <ng-template #emptyState>
+    <div class="empty-state">
+      <h2>Carrito vacío</h2>
+      <p>Agrega productos desde la tienda para que aparezcan aquí.</p>
+    </div>
+  </ng-template>
+</ion-content>

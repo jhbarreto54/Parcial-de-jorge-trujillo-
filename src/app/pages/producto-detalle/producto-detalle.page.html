@@ -1,0 +1,52 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button fill="clear" (click)="goBack()">
+        <ion-icon slot="icon-only" name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>Detalle del producto</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="detail-page">
+  <div class="loading-block" *ngIf="loading">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando producto...</p>
+  </div>
+
+  <div class="error-block" *ngIf="!loading && errorMessage">
+    <ion-text color="danger">{{ errorMessage }}</ion-text>
+  </div>
+
+  <ion-card *ngIf="!loading && product">
+    <ion-img [src]="product.image" [alt]="product.title"></ion-img>
+    <ion-card-header>
+      <ion-card-title>{{ product.title }}</ion-card-title>
+      <ion-card-subtitle class="category">{{ product.category }}</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <div class="price-row">
+        <span class="price">{{ product.price | currency:'USD':'symbol':'1.2-2' }}</span>
+        <span class="rating">⭐ {{ product.rating.rate }} · {{ product.rating.count }} reseñas</span>
+      </div>
+
+      <p class="description">{{ product.description }}</p>
+
+      <ion-list>
+        <ion-item>
+          <ion-label>
+            <h3>Descripción</h3>
+            <p>{{ product.description }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+
+      <ion-button expand="block" color="primary" (click)="addToCart()">
+        <ion-icon slot="start" name="cart-outline"></ion-icon>
+        Agregar al carrito
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
