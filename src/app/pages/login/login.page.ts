@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { IonButton, IonContent, IonHeader, IonInput, IonItem, IonLabel, IonText, IonTitle, IonToolbar } from '@ionic/angular/standalone';
+import { StoreService } from '../../services/store.service';
 
 @Component({
   selector: 'app-login',
@@ -19,25 +20,24 @@ export class LoginPage implements OnInit {
 
   public errorMessage = '';
 
-  private readonly validUser = {
-    email: 'jesus@gmail.com',
-    password: 'jesus123',
-    name: 'jesus',
-  };
-
-  constructor(private router: Router) {}
+  constructor(private router: Router, private storeService: StoreService) {}
 
   ngOnInit() {}
 
   login() {
     this.errorMessage = '';
-    const email = this.credentials.email?.trim().toLowerCase();
+    const email = this.credentials.email?.trim();
 
-    if (email === this.validUser.email && this.credentials.password === this.validUser.password) {
+    const result = this.storeService.login(email, this.credentials.password);
+    if (result.success) {
       this.router.navigate(['/productos']);
       return;
     }
 
-    this.errorMessage = 'Usuario o contraseña incorrectos.';
+    this.errorMessage = result.message;
+  }
+
+  goToRegister() {
+    this.router.navigate(['/register']);
   }
 }

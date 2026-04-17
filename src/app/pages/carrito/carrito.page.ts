@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { IonButton, IonContent, IonHeader, IonTitle, IonToolbar, IonToast } from '@ionic/angular/standalone';
+import { IonButton, IonContent, IonHeader, IonTitle, IonToolbar, IonToast, IonIcon } from '@ionic/angular/standalone';
+import { addIcons } from 'ionicons';
+import { trashOutline, checkmarkCircleOutline } from 'ionicons/icons';
 import { StoreService, Product } from '../../services/store.service';
 
 @Component({
@@ -8,14 +10,16 @@ import { StoreService, Product } from '../../services/store.service';
   templateUrl: './carrito.page.html',
   styleUrls: ['./carrito.page.scss'],
   standalone: true,
-  imports: [IonButton, IonContent, IonHeader, IonTitle, IonToolbar, IonToast, CommonModule]
+  imports: [IonButton, IonContent, IonHeader, IonTitle, IonToolbar, IonToast, IonIcon, CommonModule]
 })
 export class CarritoPage implements OnInit {
   public cart: Product[] = [];
   public showToast = false;
   public toastMessage = '';
 
-  constructor(private store: StoreService) {}
+  constructor(private store: StoreService) {
+    addIcons({ trashOutline, checkmarkCircleOutline });
+  }
 
   ngOnInit() {
     this.store.cart$.subscribe((items) => {

@@ -1,52 +1,234 @@
-ion-menu ion-content {
-  --background: var(--ion-item-background, var(--ion-background-color, #fff));
+/**
+ * USER PROFILE HEADER
+ */
+.user-profile-header {
+  background: linear-gradient(135deg, #39923c 0%, #2f7d33 100%);
+  padding: 20px 16px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-ion-menu.md ion-content {
-  --padding-start: 8px;
-  --padding-end: 8px;
-  --padding-top: 20px;
-  --padding-bottom: 20px;
+.profile-avatar {
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #ffffff;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  flex-shrink: 0;
 }
 
-ion-menu.md ion-list {
-  padding: 20px 0;
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
 }
 
-ion-menu.md ion-note {
-  margin-bottom: 30px;
+.profile-name {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-ion-menu.md ion-list-header,
-ion-menu.md ion-note {
-  padding-left: 10px;
+.profile-email {
+  margin: 0;
+  font-size: 0.75rem;
+  color: rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-ion-menu.md ion-list#inbox-list {
-  border-bottom: 1px solid var(--ion-background-color-step-150, #d7d8da);
+/**
+ * MENU STYLES
+ */
+ion-menu {
+  --width: 260px;
+  --min-width: 260px;
+  
+  ion-header {
+    border-bottom: 1px solid #e6e6e6;
+
+    .menu-header {
+      --background: #ffffff;
+
+      ion-toolbar {
+        --background: #ffffff;
+        --color: #1b5123;
+      }
+
+      .menu-title {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #1b5123;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+    }
+  }
+
+  ion-content {
+    --background: #ffffff;
+    padding-bottom: 120px;
+  }
+
+  .menu-list {
+    margin-top: 0;
+    padding-top: 0;
+
+    .menu-list-header {
+      padding: 16px 16px 8px;
+      background: transparent;
+      border-bottom: none;
+
+      ion-label {
+        color: #39923c;
+        font-weight: 700;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.6px;
+      }
+    }
+
+    .menu-item {
+      --padding-start: 16px;
+      --padding-end: 16px;
+      --padding-top: 12px;
+      --padding-bottom: 12px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      margin: 0 8px 6px;
+      --background: transparent;
+
+      ion-label {
+        color: #1b1b1b;
+        font-weight: 500;
+        font-size: 0.95rem;
+      }
+
+      ion-icon {
+        color: #39923c;
+        margin-right: 12px;
+        font-size: 1.3rem;
+      }
+
+      &:hover {
+        background: rgba(57, 146, 60, 0.1);
+        transform: translateX(4px);
+      }
+
+      &.selected {
+        background: linear-gradient(90deg, rgba(57, 146, 60, 0.2) 0%, transparent 100%);
+        border-left: 4px solid #39923c;
+        --padding-start: 12px;
+
+        ion-label {
+          color: #39923c;
+          font-weight: 700;
+        }
+
+        ion-icon {
+          color: #39923c;
+        }
+      }
+    }
+  }
 }
 
-ion-menu.md ion-list#inbox-list ion-list-header {
-  font-size: 22px;
-  font-weight: 600;
+.menu-footer {
+  padding: 16px;
+  border-top: 1px solid #e6e6e6;
+  background: linear-gradient(135deg, #f8faf8 0%, #f0f6ee 100%);
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  box-sizing: border-box;
 
-  min-height: 20px;
+  .logout-btn {
+    --color: #b00020;
+    font-weight: 700;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+
+    ion-icon {
+      font-size: 1.2rem;
+    }
+
+    &:hover {
+      --color: #8b0016;
+      opacity: 1;
+    }
+  }
 }
 
-ion-menu.md ion-list#labels-list ion-list-header {
-  font-size: 16px;
+/**
+ * HEADER STYLES
+ */
+.app-header {
+  box-shadow: 0 4px 12px rgba(57, 146, 60, 0.15);
+  
+  ion-toolbar {
+    --background: linear-gradient(90deg, #39923c 0%, #2f7d33 100%);
+    --color: #ffffff;
+    --padding-start: 0;
+    --padding-end: 0;
+    min-height: 56px;
+  }
 
-  margin-bottom: 18px;
+  ion-menu-button {
+    --color: #ffffff;
+    margin-left: 8px;
 
-  color: #757575;
+    &::part(native) {
+      padding: 8px 12px;
+    }
+  }
 
-  min-height: 26px;
+  .app-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #ffffff;
+    flex: 1;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
 }
 
-ion-menu.md ion-item {
-  --padding-start: 10px;
-  --padding-end: 10px;
-  border-radius: 4px;
+/**
+ * MAIN CONTENT WRAPPER
+ */
+.main-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  
+  ion-router-outlet {
+    flex: 1;
+  }
+}
+@media (max-width: 768px) {
+  ion-menu {
+    --width: 250px;
+    --min-width: 250px;
+
+    ion-content {
+      padding-bottom: 120px;
+    }
+  }
 }
 
 ion-menu.md ion-item.selected {

@@ -26,6 +26,10 @@
       <ion-button expand="block" type="submit">Ingresar</ion-button>
     </form>
 
+    <div class="register-link">
+      <p>¿No tienes cuenta? <a (click)="goToRegister()">Regístrate aquí</a></p>
+    </div>
+
     <ion-text color="danger" *ngIf="errorMessage" class="error-text">{{ errorMessage }}</ion-text>
   </div>
 </ion-content>
